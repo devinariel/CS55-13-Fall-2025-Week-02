@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <title>DA Week 2: React Import External JSON</title>
+     <!-- load jquery to use for external json loading -->
+     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+     <!-- Load babel transpiler to convert React's JSX markup to pure JavaScript-->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+</head>
+ 
+<body>
+   <div id="myReactApp"></div>
+   <!-- React code will be rendered here -->
+    <script  type="text/babel" data-type="module" data-presets="react"> 
+        "use strict";
+   // load react as module
+  import React from 'https://cdn.jsdelivr.net/npm/react@19.1.1/+esm';
+  // load createRoot method from ReactDOM/client
+  import { createRoot } from 'https://cdn.jsdelivr.net/npm/react-dom@19.1.1/client/+esm';
+        // define a react page component 
+        function MyWebsiteList(props) {
+            // return some output for the component using JSX
+            return (
+        <div>
+            <ol>
+            {
+                props.list.map((item,index) => (
+                    <li key={index}>
+                        <a href={item.website}>
+                            {item.fullname}
+                        </a>
+                    </li>
+                ))
+            }
+        </ol>
+    </div>
+);
+        }
+        
+    
+        // use jQuery to load JSON
+        //getJSON-- takes 2 arguements: URL, a function that recieves JSON
+        $.getJSON(
+            "contacts.json",function(jsonFromJquery) {
+                // after JSON loads
+                console.log(jsonFromJquery);
+                // start React and build the app
+                // find element
+                const myElement = document.getElementById('myReactApp');
+                // reactDOM createRoot() to identify root HTML element for app
+                const myRoot = createRoot(myElement);
+                // then call react render() to output component
+                myRoot.render(
+                    <MyWebsiteList list={jsonFromJquery} />
+                ); 
+                
+            }
+        );
+    </script>
+</body>
+</html>
